@@ -76,6 +76,18 @@ VITE_SUPABASE_ANON_KEY=...
 
 Do not put Supabase service-role secrets in the frontend or Vercel client env vars.
 
+Supabase Auth URL configuration also needs to match production:
+
+```text
+Site URL: https://your-production-domain.vercel.app
+Redirect URLs:
+- http://localhost:5173/**
+- https://your-production-domain.vercel.app/**
+- https://*-your-vercel-team-or-account-slug.vercel.app/**
+```
+
+This matters for email confirmation links. If Supabase still points to `localhost`, test-account signup links can open `localhost` and fail with `ERR_CONNECTION_REFUSED`.
+
 ## Migration Workflow
 
 - Every schema change starts as a reviewed SQL file in `supabase/migrations`

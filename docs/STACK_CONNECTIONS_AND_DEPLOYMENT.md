@@ -46,6 +46,12 @@
   - `VITE_SUPABASE_ANON_KEY`
 - Do not add Supabase service-role secrets to Vercel client env vars.
 - Use `vercel.json` so BrowserRouter routes resolve to `index.html`.
+- In Supabase Auth -> URL Configuration, set:
+  - Site URL to the production Vercel domain
+  - Redirect URLs for `http://localhost:5173/**`
+  - Redirect URLs for the production domain
+  - Redirect URLs for Vercel preview domains if previews are used
+- The frontend signup flow sends `emailRedirectTo` based on the current browser origin, so the Supabase allow-list must include both local and deployed origins.
 
 ## AI Assistant Responsibilities
 
