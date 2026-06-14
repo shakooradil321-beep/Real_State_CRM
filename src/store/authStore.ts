@@ -9,6 +9,7 @@ interface AuthState {
   user: AuthUser | null;
   loading: boolean;
   initialized: boolean;
+  isActive: boolean;
   initialize: () => Promise<void>;
   signIn: (email: string, password: string) => Promise<void>;
   signUp: (email: string, password: string) => Promise<void>;
@@ -16,6 +17,14 @@ interface AuthState {
 }
 
 let authSubscription: { unsubscribe: () => void } | null = null;
+
+const getEmailRedirectUrl = (): string | undefined => {
+  if (typeof window === 'undefined') {
+    return undefined;
+  }
+
+  return `${window.location.origin}/login`;
+};
 
 const mapUser = (user: User | null): AuthUser | null => {
   if (!user?.email) {
@@ -28,9 +37,30 @@ const mapUser = (user: User | null): AuthUser | null => {
   };
 };
 
-const handleAuthState = (set: (partial: Partial<AuthState>) => void, session: Session | null) => {
+const fetchUserAccess = async (userId: string | undefined): Promise<boolean> => {
+  if (!userId || !supabase) {
+    return true;
+  }
+
+  try {
+    const { data } = await supabase
+      .from('user_access')
+      .select('is_active')
+      .eq('user_id', userId)
+      .maybeSingle();
+
+    return data ? data.is_active : true;
+  } catch {
+    return true;
+  }
+};
+
+const handleAuthState = async (set: (partial: Partial<AuthState>) => void, session: Session | null) => {
+  const user = mapUser(session?.user ?? null);
+  const isActive = user ? await fetchUserAccess(user.id) : true;
   set({
-    user: mapUser(session?.user ?? null),
+    user,
+    isActive,
     loading: false,
     initialized: true,
   });
@@ -40,9 +70,10 @@ export const useAuthStore = create<AuthState>((set) => ({
   user: null,
   loading: false,
   initialized: false,
+  isActive: true,
   initialize: async () => {
     if (supabaseConfigError || !supabase) {
-      set({ initialized: true, loading: false, user: null });
+      set({ initialized: true, loading: false, user: null, isActive: true });
       return;
     }
 
@@ -50,7 +81,7 @@ export const useAuthStore = create<AuthState>((set) => ({
       const {
         data: { session },
       } = await supabase.auth.getSession();
-      handleAuthState(set, session);
+      await handleAuthState(set, session);
       return;
     }
 
@@ -62,15 +93,15 @@ export const useAuthStore = create<AuthState>((set) => ({
     } = await supabase.auth.getSession();
 
     if (error) {
-      set({ loading: false, initialized: true });
+      set({ loading: false, initialized: true, isActive: true });
       throw error;
     }
 
-    handleAuthState(set, session);
+    await handleAuthState(set, session);
 
     authSubscription = supabase.auth.onAuthStateChange(
-      (_event: AuthChangeEvent, nextSession: Session | null) => {
-        handleAuthState(set, nextSession);
+      async (_event: AuthChangeEvent, nextSession: Session | null) => {
+        await handleAuthState(set, nextSession);
       },
     ).data.subscription;
   },
@@ -95,7 +126,16 @@ export const useAuthStore = create<AuthState>((set) => ({
     }
 
     set({ loading: true });
-    const { error } = await supabase.auth.signUp({ email, password });
+    const emailRedirectTo = getEmailRedirectUrl();
+    const { error } = await supabase.auth.signUp({
+      email,
+      password,
+      options: emailRedirectTo
+        ? {
+            emailRedirectTo,
+          }
+        : undefined,
+    });
 
     if (error) {
       set({ loading: false });

@@ -53,7 +53,7 @@ export const ClosedDealsPage = () => {
     <div className="space-y-5">
       <div className="space-y-3">
         <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-card">
-          <div className="text-sm font-medium text-slate-900">{filteredDeals.length} deals closed · Total value: {formatBudget(totalValue)}</div>
+          <div className="text-sm font-medium text-slate-900">{filteredDeals.length} deals closed{" \u00B7 "}Total value: {formatBudget(totalValue)}</div>
         </div>
         <div className="relative">
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
@@ -83,7 +83,7 @@ export const ClosedDealsPage = () => {
                   <div className="flex items-start justify-between gap-3">
                     <div>
                       <div className="text-sm font-semibold text-slate-900">{deal.client_name}</div>
-                      <div className="mt-1 text-xs text-slate-500">{deal.area} · {deal.property_type}</div>
+                      <div className="mt-1 text-xs text-slate-500">{deal.area}{" \u00B7 "}{deal.property_type}</div>
                     </div>
                     <div className="text-right">
                       <div className="text-sm font-medium text-primary">{formatBudget(deal.budget)}</div>

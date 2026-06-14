@@ -24,13 +24,13 @@ export const FollowUpItem = ({ item }: FollowUpItemProps) => {
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
               <div className="text-sm font-semibold text-slate-900">{item.deal.client_name}</div>
-              <div className="mt-1 text-xs text-slate-500">{item.deal.area} · {item.deal.property_type}</div>
+              <div className="mt-1 text-xs text-slate-500">{item.deal.area}{" \u00B7 "}{item.deal.property_type}</div>
             </div>
             <Badge className={cn(stageConfig.badgeColor)}>{stageConfig.label}</Badge>
           </div>
           <div className="mt-3 text-sm font-medium text-primary">{formatBudget(item.deal.budget)}</div>
           <div className={cn('mt-2 text-xs font-medium', item.status === 'overdue' ? 'text-red-600' : item.status === 'today' ? 'text-amber-700' : 'text-blue-700')}>
-            {label} · {formatDate(item.deal.followup_date)}
+            {label}{" \u00B7 "}{formatDate(item.deal.followup_date)}
           </div>
         </button>
         <div className="mt-4 flex gap-2">

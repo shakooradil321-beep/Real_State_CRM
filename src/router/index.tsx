@@ -3,6 +3,7 @@ import { Navigate, Route, Routes } from 'react-router-dom';
 
 import { AppLayout } from '@/components/layout/AppLayout';
 import { Spinner } from '@/components/ui/spinner';
+import { AccessDeniedPage } from '@/pages/AccessDeniedPage';
 import { ClosedDealsPage } from '@/pages/ClosedDealsPage';
 import { FollowUpsPage } from '@/pages/FollowUpsPage';
 import { LegalPage } from '@/pages/LegalPage';
@@ -20,6 +21,7 @@ const FullScreenSpinner = () => (
 const ProtectedRoute = ({ children }: { children: ReactNode }) => {
   const initialized = useAuthStore((state) => state.initialized);
   const user = useAuthStore((state) => state.user);
+  const isActive = useAuthStore((state) => state.isActive);
 
   if (!initialized) {
     return <FullScreenSpinner />;
@@ -29,39 +31,70 @@ const ProtectedRoute = ({ children }: { children: ReactNode }) => {
     return <Navigate to="/login" replace />;
   }
 
+  if (!isActive) {
+    return <Navigate to="/access-denied" replace />;
+  }
+
   return <>{children}</>;
 };
 
 const RootRedirect = () => {
   const initialized = useAuthStore((state) => state.initialized);
   const user = useAuthStore((state) => state.user);
+  const isActive = useAuthStore((state) => state.isActive);
 
   if (!initialized) {
     return <FullScreenSpinner />;
   }
 
-  return <Navigate to={user ? '/pipeline' : '/login'} replace />;
+  if (!user) {
+    return <Navigate to="/login" replace />;
+  }
+
+  return <Navigate to={isActive ? '/pipeline' : '/access-denied'} replace />;
 };
 
 const PublicLoginRoute = () => {
   const initialized = useAuthStore((state) => state.initialized);
   const user = useAuthStore((state) => state.user);
+  const isActive = useAuthStore((state) => state.isActive);
 
   if (!initialized) {
     return <FullScreenSpinner />;
   }
 
   if (user) {
-    return <Navigate to="/pipeline" replace />;
+    return <Navigate to={isActive ? '/pipeline' : '/access-denied'} replace />;
   }
 
   return <LoginPage />;
+};
+
+const AccessDeniedRoute = () => {
+  const initialized = useAuthStore((state) => state.initialized);
+  const user = useAuthStore((state) => state.user);
+  const isActive = useAuthStore((state) => state.isActive);
+
+  if (!initialized) {
+    return <FullScreenSpinner />;
+  }
+
+  if (!user) {
+    return <Navigate to="/login" replace />;
+  }
+
+  if (isActive) {
+    return <Navigate to="/pipeline" replace />;
+  }
+
+  return <AccessDeniedPage />;
 };
 
 export const AppRouter = () => (
   <Routes>
     <Route path="/" element={<RootRedirect />} />
     <Route path="/login" element={<PublicLoginRoute />} />
+    <Route path="/access-denied" element={<AccessDeniedRoute />} />
     <Route path="/terms" element={<LegalPage type="terms" />} />
     <Route path="/privacy" element={<LegalPage type="privacy" />} />
     <Route
@@ -97,3 +130,4 @@ export const AppRouter = () => (
     <Route path="*" element={<NotFoundPage />} />
   </Routes>
 );
+
