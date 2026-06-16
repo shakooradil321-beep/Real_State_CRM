@@ -1,0 +1,190 @@
+
+<!-- saved from url=(0058)file:///C:/Users/DELL/Downloads/dealflow_filter_audit.html -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><style>
+  .tab-row{display:flex;gap:6px;margin-bottom:16px;}
+  .tab-btn{flex:1;font-size:12px;font-weight:500;padding:7px 6px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);color:var(--color-text-secondary);background:var(--color-background-primary);cursor:pointer;}
+  .tab-btn.active{background:var(--color-text-primary);color:var(--color-background-primary);border-color:var(--color-text-primary);}
+  .panel{display:none;}.panel.active{display:block;}
+
+  .phone{background:#f0f2f5;border-radius:18px;overflow:hidden;border:0.5px solid var(--color-border-tertiary);max-width:300px;margin:0 auto;}
+  .status-bar{background:#1a7a3c;padding:6px 12px 5px;display:flex;justify-content:space-between;align-items:center;}
+  .status-bar span{font-size:10px;color:#fff;font-weight:500;}
+  .nav-bar{background:#fff;border-bottom:0.5px solid var(--color-border-tertiary);padding:10px 12px 8px;display:flex;align-items:center;justify-content:space-between;}
+  .nav-title{font-size:15px;font-weight:500;color:var(--color-text-primary);}
+  .icon-btn{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;}
+
+  .filter-body{background:#fff;padding:14px 12px;}
+  .f-section{margin-bottom:14px;}
+  .f-label-bad{font-size:11px;font-weight:500;color:#555;text-transform:uppercase;letter-spacing:.05em;margin:0 0 7px;}
+  .f-label-good{font-size:12px;font-weight:500;color:var(--color-text-primary);margin:0 0 7px;}
+  .f-input{width:100%;box-sizing:border-box;padding:9px 10px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);font-size:13px;color:var(--color-text-secondary);background:var(--color-background-secondary);}
+  .f-hint{font-size:11px;color:var(--color-text-secondary);margin:4px 0 0;}
+
+  .prop-grid-bad{display:grid;grid-template-columns:1fr 1fr;gap:7px;}
+  .prop-btn-bad{padding:13px 8px;border-radius:10px;border:0.5px solid var(--color-border-secondary);font-size:13px;font-weight:500;color:var(--color-text-primary);background:#fff;text-align:center;}
+
+  .chip-row{display:flex;gap:6px;flex-wrap:wrap;}
+  .chip{font-size:12px;font-weight:500;padding:5px 11px;border-radius:20px;border:0.5px solid var(--color-border-secondary);color:var(--color-text-secondary);background:var(--color-background-secondary);}
+  .chip.on{background:var(--color-text-primary);color:var(--color-background-primary);border-color:transparent;}
+  .chip.red{background:#FCEBEB;color:#A32D2D;border-color:#F7C1C1;}
+  .chip.amb{background:#FAEEDA;color:#633806;border-color:#FAC775;}
+  .chip.grn{background:#EAF3DE;color:#27500A;border-color:#C0DD97;}
+
+  .issue-tag{display:inline-block;font-size:10px;font-weight:500;padding:2px 7px;border-radius:20px;background:#FCEBEB;color:#A32D2D;margin-left:6px;vertical-align:middle;}
+  .fix-tag{display:inline-block;font-size:10px;font-weight:500;padding:2px 7px;border-radius:20px;background:#EAF3DE;color:#27500A;margin-left:6px;vertical-align:middle;}
+
+  .sheet-backdrop{background:rgba(0,0,0,0.5);display:flex;align-items:flex-end;min-height:420px;margin:0;border-radius:0;}
+  .sheet{background:var(--color-background-primary);border-radius:14px 14px 0 0;width:100%;padding:10px 12px 14px;box-sizing:border-box;}
+  .sheet-handle{width:30px;height:3px;border-radius:2px;background:var(--color-border-secondary);margin:0 auto 10px;}
+  .sheet-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;}
+  .sheet-title{font-size:14px;font-weight:500;color:var(--color-text-primary);margin:0;}
+  .sheet-reset{font-size:12px;color:#185FA5;background:none;border:none;padding:0;cursor:pointer;}
+  .sheet-sec{font-size:11px;color:var(--color-text-secondary);margin:0 0 6px;}
+  .sheet-section{margin-bottom:12px;}
+  .apply-btn{width:100%;padding:10px;font-size:13px;font-weight:500;border-radius:var(--border-radius-md);background:#1a7a3c;color:#fff;border:none;cursor:pointer;margin-top:6px;}
+
+  .content-peek{padding:10px 12px;opacity:0.3;pointer-events:none;}
+  .peek-lbl{font-size:10px;font-weight:500;color:#888;text-transform:uppercase;letter-spacing:.05em;margin:0 0 6px;}
+  .peek-card{background:#fff;border-radius:8px;border:0.5px solid #ddd;padding:8px 10px;margin-bottom:6px;}
+  .peek-name{font-size:12px;font-weight:500;color:#222;margin:0 0 2px;}
+  .peek-meta{font-size:10px;color:#888;margin:0;}
+
+  .annotation{font-size:11px;color:#A32D2D;display:flex;align-items:flex-start;gap:5px;margin:4px 0 0;}
+  .annotation i{flex-shrink:0;font-size:13px;margin-top:1px;}
+
+  .divider{border:none;border-top:0.5px solid var(--color-border-tertiary);margin:16px 0;}
+
+  .issue-list{list-style:none;padding:0;margin:0 0 16px;}
+  .issue-list li{font-size:12px;color:var(--color-text-secondary);padding:7px 0;border-bottom:0.5px solid var(--color-border-tertiary);display:flex;gap:8px;align-items:flex-start;line-height:1.5;}
+  .issue-list li i{flex-shrink:0;font-size:14px;margin-top:1px;}
+</style>
+
+</head><body><h2 class="sr-only">Filter design audit and redesign for DealFlow follow-ups page</h2>
+
+<div class="tab-row">
+  <button class="tab-btn" onclick="sw(&#39;a&#39;,this)">Problems ✗</button>
+  <button class="tab-btn active" onclick="sw(&#39;b&#39;,this)">Redesigned ✓</button>
+</div>
+
+<div id="a" class="panel">
+  <ul class="issue-list">
+    <li><i class="ti ti-arrow-autofit-height" style="color:#A32D2D" aria-hidden="true"></i><span>Full-screen takeover — the list the agent is filtering disappears entirely. No context, no preview of results.</span></li>
+    <li><i class="ti ti-letter-case" style="color:#A32D2D" aria-hidden="true"></i><span>ALL CAPS labels (BUDGET, AREA, PROPERTY TYPE) — hard to scan, feels like a form from 2010. Sentence case reads faster.</span></li>
+    <li><i class="ti ti-number" style="color:#A32D2D" aria-hidden="true"></i><span>Budget field expects raw digits (4500000) — agents think in Lakh/Crore. Typing 7 digits to filter is friction.</span></li>
+    <li><i class="ti ti-layout-grid" style="color:#A32D2D" aria-hidden="true"></i><span>Property type uses big 2-col grid buttons — they take up 40% of screen height for 5 simple options. Chips use 1 line.</span></li>
+    <li><i class="ti ti-plus" style="color:#A32D2D" aria-hidden="true"></i><span>The + FAB button bleeds through the filter — two interactive layers visible at once creates confusion.</span></li>
+    <li><i class="ti ti-eye-off" style="color:#A32D2D" aria-hidden="true"></i><span>No "Apply" button is visible without scrolling — agent doesn't know how to confirm and close the filter.</span></li>
+  </ul>
+
+  <div class="phone">
+    <div class="status-bar"><span>4:20</span><span>74% ▌</span></div>
+    <div class="nav-bar">
+      <div class="icon-btn" style="background:#e8f4ee;color:#1a7a3c;"><i class="ti ti-building" aria-hidden="true"></i></div>
+      <span class="nav-title">Follow-ups</span>
+      <div class="icon-btn" style="background:#1a7a3c;color:#fff;"><i class="ti ti-adjustments-horizontal" aria-hidden="true"></i></div>
+    </div>
+    <div style="background:#fff;padding:8px 10px;border-bottom:0.5px solid var(--color-border-tertiary);">
+      <div class="f-input" style="font-size:12px;color:#aaa;">Search by client name...</div>
+    </div>
+    <div class="filter-body">
+      <div class="f-section">
+        <p class="f-label-bad">Budget (PKR) <span class="issue-tag">ALL CAPS</span></p>
+        <div class="f-input" style="color:#bbb;">e.g. 4500000</div>
+        <p class="annotation"><i class="ti ti-alert-circle" aria-hidden="true"></i> Raw digits — agents think in Lakh/Crore</p>
+      </div>
+      <div class="f-section">
+        <p class="f-label-bad">Area <span class="issue-tag">ALL CAPS</span></p>
+        <div class="f-input" style="color:#bbb;">Search or type an area</div>
+      </div>
+      <div class="f-section">
+        <p class="f-label-bad">Property type <span class="issue-tag">oversized grid</span></p>
+        <div class="prop-grid-bad">
+          <div class="prop-btn-bad">House</div>
+          <div class="prop-btn-bad">Apartment</div>
+          <div class="prop-btn-bad">Plot</div>
+          <div class="prop-btn-bad">Commercial</div>
+        </div>
+        <p class="annotation"><i class="ti ti-alert-circle" aria-hidden="true"></i> 4 buttons = 40% of screen height</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="b" class="panel active">
+  <div class="phone">
+    <div class="status-bar"><span>4:20</span><span>74% ▌</span></div>
+    <div class="nav-bar">
+      <div class="icon-btn" style="background:#e8f4ee;color:#1a7a3c;"><i class="ti ti-building" aria-hidden="true"></i></div>
+      <span class="nav-title">Follow-ups</span>
+      <div class="icon-btn" style="border:0.5px solid var(--color-border-secondary);color:var(--color-text-secondary);">
+        <i class="ti ti-adjustments-horizontal" aria-hidden="true"></i>
+      </div>
+    </div>
+    <div class="content-peek">
+      <p class="peek-lbl">Overdue · 3</p>
+      <div class="peek-card"><p class="peek-name">Kamran Siddiqui</p><p class="peek-meta">DHA Phase 6 · House · 1.85 Cr</p></div>
+      <div class="peek-card"><p class="peek-name">Sara Malik</p><p class="peek-meta">Clifton · Apartment · 95 Lakh</p></div>
+      <p class="peek-lbl" style="margin-top:8px;">Today · 2</p>
+      <div class="peek-card"><p class="peek-name">Ahmed Raza</p><p class="peek-meta">Bahria Town · Plot · 2.1 Cr</p></div>
+    </div>
+    <div class="sheet-backdrop">
+      <div class="sheet">
+        <div class="sheet-handle"></div>
+        <div class="sheet-header">
+          <p class="sheet-title">Filter follow-ups</p>
+          <button class="sheet-reset">Reset all</button>
+        </div>
+
+        <div class="sheet-section">
+          <p class="sheet-sec">When</p>
+          <div class="chip-row">
+            <div class="chip on">All</div>
+            <div class="chip red">Overdue</div>
+            <div class="chip amb">Today</div>
+            <div class="chip grn">Next 7 days</div>
+          </div>
+        </div>
+
+        <div class="sheet-section">
+          <p class="sheet-sec">Property type</p>
+          <div class="chip-row">
+            <div class="chip on">All</div>
+            <div class="chip">House</div>
+            <div class="chip">Apartment</div>
+            <div class="chip">Plot</div>
+            <div class="chip">Commercial</div>
+            <div class="chip">Office</div>
+          </div>
+        </div>
+
+        <div class="sheet-section">
+          <p class="sheet-sec">Budget range</p>
+          <div class="chip-row">
+            <div class="chip on">Any</div>
+            <div class="chip">Under 50L</div>
+            <div class="chip">50L – 1Cr</div>
+            <div class="chip">1Cr – 2Cr</div>
+            <div class="chip">2Cr+</div>
+          </div>
+        </div>
+
+        <div class="sheet-section">
+          <p class="sheet-sec">Area</p>
+          <div class="f-input" style="font-size:12px;color:#aaa;border-radius:var(--border-radius-md);">Search area…</div>
+        </div>
+
+        <button class="apply-btn">Show 8 follow-ups</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function sw(id,btn){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body></html>
