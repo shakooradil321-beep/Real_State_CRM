@@ -191,7 +191,15 @@ export const useDealsStore = create<DealsState>((set, get) => ({
     const { data, error } = await client
       .from('deals')
       .insert({
-        ...deal,
+        client_name: deal.client_name,
+        phone: deal.phone,
+        budget: deal.budget,
+        area: deal.area,
+        property_type: deal.property_type,
+        stage: deal.stage,
+        notes: deal.notes,
+        followup_date: deal.followup_date,
+        sort_order: deal.sort_order,
         user_id: user.id,
       })
       .select()

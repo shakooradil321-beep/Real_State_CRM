@@ -56,14 +56,14 @@ export const useAuthStore = create<AuthState>((set) => ({
 
     set({ loading: true });
 
-    const {
-      data: { session },
-      error,
-    } = await supabase.auth.getSession();
+    const [{ data: { session } }, { data: userData, error: userError }] = await Promise.all([
+      supabase.auth.getSession(),
+      supabase.auth.getUser(),
+    ]);
 
-    if (error) {
-      set({ loading: false, initialized: true });
-      throw error;
+    if (userError || !userData?.user) {
+      set({ loading: false, initialized: true, user: null });
+      return;
     }
 
     handleAuthState(set, session);

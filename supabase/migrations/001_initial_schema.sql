@@ -76,12 +76,15 @@ create policy "Users can insert own deals"
 drop policy if exists "Users can update own deals" on public.deals;
 create policy "Users can update own deals"
   on public.deals for update
-  using (auth.uid() = user_id);
+  using (auth.uid() = user_id)
+  with check (auth.uid() = user_id);
 
 drop policy if exists "Users can delete own deals" on public.deals;
 create policy "Users can delete own deals"
   on public.deals for delete
   using (auth.uid() = user_id);
+
+alter table public.deals replica identity full;
 
 do $$
 begin

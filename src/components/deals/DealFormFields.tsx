@@ -18,7 +18,11 @@ export const dealFormSchema = z.object({
   area: z.string().min(1, 'Area is required'),
   property_type: z.enum(['House', 'Apartment', 'Plot', 'Commercial', 'Office']),
   stage: z.enum(['new_lead', 'visit', 'negotiation', 'closed']).optional(),
-  followup_date: z.string().optional(),
+  followup_date: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/, 'Invalid date format')
+    .optional()
+    .or(z.literal('')),
   notes: z.string().max(5000, 'Notes are too long').optional(),
 });
 

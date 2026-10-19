@@ -1,6 +1,12 @@
 node_modules/
 dist/
+.env*.local
 .env
-.env.local
+.env.production
+.env.development
+.vercel/
+.continue/
+*.pem
 *.log
 .DS_Store
+
